@@ -1,0 +1,543 @@
+{
+ "torch": "2.14.1+cu130",
+ "torchvision": "0.29.1+cu130",
+ "python": "3.13.18",
+ "gpu": "Tesla T4",
+ "cpu_count": 2,
+ "smoke": false,
+ "bf16_native": false,
+ "elapsed_s": {
+  "A": 29.7,
+  "B": 52.1,
+  "C": 39.8,
+  "D": 231.4,
+  "E": 24.4,
+  "F": 40.9
+ },
+ "decode_us_per_tile": 470.7,
+ "A_epoch_breakdown": {
+  "steps_measured": 84,
+  "step_total": {
+   "n": 84,
+   "median_ms": 278.088,
+   "mean_ms": 285.679,
+   "min_ms": 266.745,
+   "max_ms": 346.266
+  },
+  "stage_mean_ms": {
+   "wait": 135.962,
+   "h2d": 4.241,
+   "fwd": 32.12,
+   "bwd": 111.605,
+   "opt": 1.751
+  },
+  "stage_median_ms": {
+   "wait": 127.779,
+   "h2d": 4.045,
+   "fwd": 32.039,
+   "bwd": 111.5,
+   "opt": 1.565
+  },
+  "stage_pct_of_step": {
+   "wait": 47.6,
+   "h2d": 1.5,
+   "fwd": 11.2,
+   "bwd": 39.1,
+   "opt": 0.6
+  },
+  "gpu_waits_for_data_pct": 47.6,
+  "gpu_waits_for_data_and_copy_pct": 49.1,
+  "steps_per_epoch": 84,
+  "epoch_s_estimate": 24.0,
+  "note": "full epoch measured (84 steps of 256, drop_last); the estimate formula = steps x mean step"
+ },
+ "B_loader": {
+  "workers0_pin0": {
+   "steps_measured": 30,
+   "step_total": {
+    "n": 30,
+    "median_ms": 295.566,
+    "mean_ms": 294.029,
+    "min_ms": 262.94,
+    "max_ms": 358.919
+   },
+   "stage_mean_ms": {
+    "wait": 141.39,
+    "h2d": 3.36,
+    "fwd": 32.194,
+    "bwd": 114.866,
+    "opt": 2.219
+   },
+   "stage_median_ms": {
+    "wait": 144.316,
+    "h2d": 2.999,
+    "fwd": 32.104,
+    "bwd": 114.835,
+    "opt": 2.014
+   },
+   "stage_pct_of_step": {
+    "wait": 48.1,
+    "h2d": 1.1,
+    "fwd": 10.9,
+    "bwd": 39.1,
+    "opt": 0.8
+   },
+   "gpu_waits_for_data_pct": 48.1,
+   "gpu_waits_for_data_and_copy_pct": 49.2,
+   "steps_per_epoch": 84,
+   "epoch_s_estimate": 24.7,
+   "slice_time_s": 8.821
+  },
+  "workers2_pin0": {
+   "steps_measured": 30,
+   "step_total": {
+    "n": 30,
+    "median_ms": 165.012,
+    "mean_ms": 168.39,
+    "min_ms": 162.321,
+    "max_ms": 204.886
+   },
+   "stage_mean_ms": {
+    "wait": 2.849,
+    "h2d": 9.482,
+    "fwd": 36.368,
+    "bwd": 116.868,
+    "opt": 2.823
+   },
+   "stage_median_ms": {
+    "wait": 1.796,
+    "h2d": 7.341,
+    "fwd": 36.337,
+    "bwd": 116.15,
+    "opt": 2.463
+   },
+   "stage_pct_of_step": {
+    "wait": 1.7,
+    "h2d": 5.6,
+    "fwd": 21.6,
+    "bwd": 69.4,
+    "opt": 1.7
+   },
+   "gpu_waits_for_data_pct": 1.7,
+   "gpu_waits_for_data_and_copy_pct": 7.3,
+   "steps_per_epoch": 84,
+   "epoch_s_estimate": 14.14,
+   "slice_time_s": 5.052
+  },
+  "workers4_pin0": {
+   "steps_measured": 30,
+   "step_total": {
+    "n": 30,
+    "median_ms": 168.138,
+    "mean_ms": 179.089,
+    "min_ms": 158.657,
+    "max_ms": 262.797
+   },
+   "stage_mean_ms": {
+    "wait": 3.973,
+    "h2d": 12.017,
+    "fwd": 36.57,
+    "bwd": 122.83,
+    "opt": 3.7
+   },
+   "stage_median_ms": {
+    "wait": 2.034,
+    "h2d": 7.786,
+    "fwd": 36.706,
+    "bwd": 117.684,
+    "opt": 2.482
+   },
+   "stage_pct_of_step": {
+    "wait": 2.2,
+    "h2d": 6.7,
+    "fwd": 20.4,
+    "bwd": 68.6,
+    "opt": 2.1
+   },
+   "gpu_waits_for_data_pct": 2.2,
+   "gpu_waits_for_data_and_copy_pct": 8.9,
+   "steps_per_epoch": 84,
+   "epoch_s_estimate": 15.04,
+   "slice_time_s": 5.373
+  },
+  "workers0_pin1": {
+   "steps_measured": 30,
+   "step_total": {
+    "n": 30,
+    "median_ms": 289.113,
+    "mean_ms": 300.548,
+    "min_ms": 283.046,
+    "max_ms": 359.584
+   },
+   "stage_mean_ms": {
+    "wait": 144.607,
+    "h2d": 1.201,
+    "fwd": 33.522,
+    "bwd": 119.38,
+    "opt": 1.837
+   },
+   "stage_median_ms": {
+    "wait": 134.655,
+    "h2d": 1.199,
+    "fwd": 32.883,
+    "bwd": 119.147,
+    "opt": 1.742
+   },
+   "stage_pct_of_step": {
+    "wait": 48.1,
+    "h2d": 0.4,
+    "fwd": 11.2,
+    "bwd": 39.7,
+    "opt": 0.6
+   },
+   "gpu_waits_for_data_pct": 48.1,
+   "gpu_waits_for_data_and_copy_pct": 48.5,
+   "steps_per_epoch": 84,
+   "epoch_s_estimate": 25.25,
+   "slice_time_s": 9.016
+  },
+  "workers2_pin1": {
+   "steps_measured": 30,
+   "step_total": {
+    "n": 30,
+    "median_ms": 165.316,
+    "mean_ms": 166.52,
+    "min_ms": 162.168,
+    "max_ms": 175.444
+   },
+   "stage_mean_ms": {
+    "wait": 0.932,
+    "h2d": 1.137,
+    "fwd": 39.986,
+    "bwd": 121.791,
+    "opt": 2.673
+   },
+   "stage_median_ms": {
+    "wait": 0.406,
+    "h2d": 1.106,
+    "fwd": 39.63,
+    "bwd": 120.885,
+    "opt": 2.475
+   },
+   "stage_pct_of_step": {
+    "wait": 0.6,
+    "h2d": 0.7,
+    "fwd": 24.0,
+    "bwd": 73.1,
+    "opt": 1.6
+   },
+   "gpu_waits_for_data_pct": 0.6,
+   "gpu_waits_for_data_and_copy_pct": 1.2,
+   "steps_per_epoch": 84,
+   "epoch_s_estimate": 13.99,
+   "slice_time_s": 4.996
+  },
+  "workers4_pin1": {
+   "steps_measured": 30,
+   "step_total": {
+    "n": 30,
+    "median_ms": 193.78,
+    "mean_ms": 195.038,
+    "min_ms": 166.118,
+    "max_ms": 233.987
+   },
+   "stage_mean_ms": {
+    "wait": 1.635,
+    "h2d": 3.434,
+    "fwd": 39.761,
+    "bwd": 142.329,
+    "opt": 7.879
+   },
+   "stage_median_ms": {
+    "wait": 1.588,
+    "h2d": 1.648,
+    "fwd": 39.618,
+    "bwd": 139.822,
+    "opt": 6.447
+   },
+   "stage_pct_of_step": {
+    "wait": 0.8,
+    "h2d": 1.8,
+    "fwd": 20.4,
+    "bwd": 73.0,
+    "opt": 4.0
+   },
+   "gpu_waits_for_data_pct": 0.8,
+   "gpu_waits_for_data_and_copy_pct": 2.6,
+   "steps_per_epoch": 84,
+   "epoch_s_estimate": 16.38,
+   "slice_time_s": 5.851
+  },
+  "gpu_tensor": {
+   "steps_measured": 30,
+   "step_total": {
+    "n": 30,
+    "median_ms": 168.062,
+    "mean_ms": 168.714,
+    "min_ms": 165.316,
+    "max_ms": 175.153
+   },
+   "stage_mean_ms": {
+    "wait": 0.827,
+    "h2d": 0.016,
+    "fwd": 41.069,
+    "bwd": 125.158,
+    "opt": 1.643
+   },
+   "stage_median_ms": {
+    "wait": 0.824,
+    "h2d": 0.015,
+    "fwd": 41.068,
+    "bwd": 124.316,
+    "opt": 1.627
+   },
+   "stage_pct_of_step": {
+    "wait": 0.5,
+    "h2d": 0.0,
+    "fwd": 24.3,
+    "bwd": 74.2,
+    "opt": 1.0
+   },
+   "gpu_waits_for_data_pct": 0.5,
+   "gpu_waits_for_data_and_copy_pct": 0.5,
+   "steps_per_epoch": 84,
+   "epoch_s_estimate": 14.17,
+   "slice_time_s": 5.061
+  }
+ },
+ "C_amp": {
+  "ConvNeXtMini 64x64 b256": {
+   "fp32": {
+    "n": 30,
+    "median_ms": 171.324,
+    "mean_ms": 171.619,
+    "min_ms": 167.524,
+    "max_ms": 175.548,
+    "peak_mib": 1981.7,
+    "params": 412970
+   },
+   "autocast_fp16": {
+    "n": 30,
+    "median_ms": 64.092,
+    "mean_ms": 64.599,
+    "min_ms": 63.352,
+    "max_ms": 71.055,
+    "peak_mib": 1380.3,
+    "params": 412970
+   },
+   "speedup": 2.67,
+   "memory_ratio": 1.44
+  },
+  "convnext_tiny 224x224 b64": {
+   "fp32": {
+    "n": 12,
+    "median_ms": 1248.374,
+    "mean_ms": 1249.247,
+    "min_ms": 1196.044,
+    "max_ms": 1294.832,
+    "peak_mib": 7609.2,
+    "params": 27827818
+   },
+   "autocast_fp16": {
+    "n": 12,
+    "median_ms": 332.326,
+    "mean_ms": 333.619,
+    "min_ms": 321.659,
+    "max_ms": 344.619,
+    "peak_mib": 4707.1,
+    "params": 27827818
+   },
+   "speedup": 3.76,
+   "memory_ratio": 1.62
+  }
+ },
+ "C_fp16_demo": {
+  "fp16_max": 65504.0,
+  "fp16_smallest_normal": 6.103515625e-05,
+  "fp16_smallest_subnormal": 5.960464477539063e-08,
+  "grad": 1e-08,
+  "grad_as_fp16": 0.0,
+  "scale": 65536.0,
+  "grad_x_scale_as_fp16": 0.0006551742553710938,
+  "unscaled_back_in_fp32": 9.997165761888027e-09,
+  "overflow_70000_as_fp16": Infinity
+ },
+ "D_compile": {
+  "backend": "inductor",
+  "ConvNeXtMini 64x64 b256": {
+   "eager": {
+    "n": 20,
+    "median_ms": 167.492,
+    "mean_ms": 168.187,
+    "min_ms": 165.435,
+    "max_ms": 173.761
+   },
+   "compiled": {
+    "n": 20,
+    "median_ms": 108.98,
+    "mean_ms": 108.942,
+    "min_ms": 107.323,
+    "max_ms": 110.313
+   },
+   "first_step_s": 57.86,
+   "compile_time_s_estimate": 57.75,
+   "speedup": 1.54,
+   "max_abs_output_diff": 4.172325134277344e-07,
+   "outputs_match_atol1e-3": true
+  },
+  "convnext_tiny 224x224 b64": {
+   "eager": {
+    "n": 10,
+    "median_ms": 1197.519,
+    "mean_ms": 1202.751,
+    "min_ms": 1154.007,
+    "max_ms": 1260.822
+   },
+   "compiled": {
+    "n": 10,
+    "median_ms": 1151.238,
+    "mean_ms": 1230.467,
+    "min_ms": 1091.136,
+    "max_ms": 1604.274
+   },
+   "first_step_s": 99.24,
+   "compile_time_s_estimate": 98.09,
+   "speedup": 1.04,
+   "max_abs_output_diff": 2.8461217880249023e-06,
+   "outputs_match_atol1e-3": true
+  }
+ },
+ "E_checkpoint": {
+  "ConvNeXtMini": {
+   "params": 412970,
+   "model_only_bytes": 1673613,
+   "model_plus_optimizer_bytes": 5032355,
+   "fp32_weights_bytes_formula_4N": 1651880,
+   "adamw_state_bytes_formula_8N": 3303760,
+   "save_model_only": {
+    "n": 5,
+    "median_ms": 7.753,
+    "mean_ms": 7.754,
+    "min_ms": 7.364,
+    "max_ms": 8.104
+   },
+   "load_model_only": {
+    "n": 5,
+    "median_ms": 7.957,
+    "mean_ms": 7.842,
+    "min_ms": 7.61,
+    "max_ms": 8.055
+   },
+   "save_model_plus_optimizer": {
+    "n": 5,
+    "median_ms": 23.293,
+    "mean_ms": 23.291,
+    "min_ms": 21.463,
+    "max_ms": 24.968
+   },
+   "load_model_plus_optimizer": {
+    "n": 5,
+    "median_ms": 28.002,
+    "mean_ms": 29.338,
+    "min_ms": 27.797,
+    "max_ms": 33.462
+   },
+   "weights_only_load_ok": true,
+   "round_trip_identical": true,
+   "optimizer_state_loaded": true
+  },
+  "convnext_tiny": {
+   "params": 27827818,
+   "model_only_bytes": 111379255,
+   "model_plus_optimizer_bytes": 334158339,
+   "fp32_weights_bytes_formula_4N": 111311272,
+   "adamw_state_bytes_formula_8N": 222622544,
+   "save_model_only": {
+    "n": 5,
+    "median_ms": 1768.408,
+    "mean_ms": 1234.467,
+    "min_ms": 165.674,
+    "max_ms": 2062.544
+   },
+   "load_model_only": {
+    "n": 5,
+    "median_ms": 54.098,
+    "mean_ms": 55.727,
+    "min_ms": 50.614,
+    "max_ms": 64.786
+   },
+   "save_model_plus_optimizer": {
+    "n": 5,
+    "median_ms": 2826.833,
+    "mean_ms": 2929.675,
+    "min_ms": 1189.036,
+    "max_ms": 6325.785
+   },
+   "load_model_plus_optimizer": {
+    "n": 5,
+    "median_ms": 199.923,
+    "mean_ms": 258.5,
+    "min_ms": 167.866,
+    "max_ms": 391.562
+   },
+   "weights_only_load_ok": true,
+   "round_trip_identical": true,
+   "optimizer_state_loaded": true
+  }
+ },
+ "F_transfer": {
+  "probe": {
+   "n": 10,
+   "median_ms": 304.188,
+   "mean_ms": 304.341,
+   "min_ms": 301.954,
+   "max_ms": 307.507,
+   "trainable_params": 7690,
+   "formula_params": 7690,
+   "all_params": 27827818,
+   "trainable_pct": 0.028,
+   "peak_mib": 1407.2,
+   "weights_mib": 106.2
+  },
+  "last_stage_head": {
+   "n": 10,
+   "median_ms": 403.023,
+   "mean_ms": 401.368,
+   "min_ms": 392.662,
+   "max_ms": 409.343,
+   "trainable_params": 14297098,
+   "formula_params": 14297098,
+   "all_params": 27827818,
+   "trainable_pct": 51.377,
+   "peak_mib": 1515.9,
+   "weights_mib": 106.2
+  },
+  "full": {
+   "n": 10,
+   "median_ms": 1238.763,
+   "mean_ms": 1241.23,
+   "min_ms": 1191.932,
+   "max_ms": 1286.665,
+   "trainable_params": 27827818,
+   "formula_params": 27827818,
+   "all_params": 27827818,
+   "trainable_pct": 100.0,
+   "peak_mib": 7606.1,
+   "weights_mib": 106.2
+  },
+  "lora_r8_plus_head": {
+   "n": 10,
+   "median_ms": 901.882,
+   "mean_ms": 910.739,
+   "min_ms": 889.243,
+   "max_ms": 949.693,
+   "trainable_params": 537610,
+   "formula_params": 537610,
+   "all_params": 28357738,
+   "trainable_pct": 1.896,
+   "peak_mib": 6715.4,
+   "weights_mib": 108.2
+  }
+ },
+ "total_elapsed_s": 418.3
+}

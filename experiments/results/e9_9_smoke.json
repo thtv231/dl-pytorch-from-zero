@@ -1,0 +1,185 @@
+{
+ "epochs": 1,
+ "seeds": [
+  0,
+  1
+ ],
+ "lr": 0.001,
+ "weight_decay": 0.05,
+ "batch": 256,
+ "warmup_frac": 0.05,
+ "augment": "flip+rot90",
+ "amp": "fp16+GradScaler",
+ "smoke": true,
+ "total_minutes": 2.5356021920839944,
+ "summary": {
+  "cnn": {
+   "params": 288746,
+   "sec_per_epoch": 15.315,
+   "n": 2,
+   "mean": 0.14,
+   "half": 0.5082399999999999,
+   "lo": -0.3682399999999999,
+   "hi": 0.6482399999999999
+  },
+  "resnet": {
+   "params": 696618,
+   "sec_per_epoch": 39.650000000000006,
+   "n": 2,
+   "mean": 0.23500000000000001,
+   "half": 0.44471,
+   "lo": -0.20970999999999998,
+   "hi": 0.67971
+  },
+  "convnext": {
+   "params": 412970,
+   "sec_per_epoch": 10.17,
+   "n": 2,
+   "mean": 0.33,
+   "half": 0.1270600000000001,
+   "lo": 0.20293999999999993,
+   "hi": 0.45706000000000013
+  },
+  "vit": {
+   "params": 895370,
+   "sec_per_epoch": 2.605,
+   "n": 2,
+   "mean": 0.28,
+   "half": 0.25411999999999985,
+   "lo": 0.02588000000000018,
+   "hi": 0.5341199999999999
+  }
+ },
+ "paired_diffs": {
+  "ResNet - CNN": {
+   "n": 2,
+   "mean": 0.09500000000000001,
+   "half": 0.06352999999999986,
+   "lo": 0.03147000000000015,
+   "hi": 0.1585299999999999,
+   "verdict": "REAL (CI above 0)"
+  },
+  "ConvNeXt - ResNet": {
+   "n": 2,
+   "mean": 0.095,
+   "half": 0.57177,
+   "lo": -0.47677,
+   "hi": 0.66677,
+   "verdict": "not distinguishable from 0"
+  },
+  "ViT - ConvNeXt": {
+   "n": 2,
+   "mean": -0.05000000000000002,
+   "half": 0.3811799999999999,
+   "lo": -0.4311799999999999,
+   "hi": 0.3311799999999999,
+   "verdict": "not distinguishable from 0"
+  }
+ },
+ "results": [
+  {
+   "model": "cnn",
+   "seed": 0,
+   "params": 288746,
+   "val_acc": 0.18,
+   "test_acc": 0.18,
+   "seconds": 15.19,
+   "sec_per_epoch": 15.19,
+   "epochs": 1,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "smoke": true
+  },
+  {
+   "model": "cnn",
+   "seed": 1,
+   "params": 288746,
+   "val_acc": 0.1,
+   "test_acc": 0.1,
+   "seconds": 15.44,
+   "sec_per_epoch": 15.44,
+   "epochs": 1,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "smoke": true
+  },
+  {
+   "model": "resnet",
+   "seed": 0,
+   "params": 696618,
+   "val_acc": 0.3,
+   "test_acc": 0.27,
+   "seconds": 39.74,
+   "sec_per_epoch": 39.74,
+   "epochs": 1,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "smoke": true
+  },
+  {
+   "model": "resnet",
+   "seed": 1,
+   "params": 696618,
+   "val_acc": 0.17,
+   "test_acc": 0.2,
+   "seconds": 39.56,
+   "sec_per_epoch": 39.56,
+   "epochs": 1,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "smoke": true
+  },
+  {
+   "model": "convnext",
+   "seed": 0,
+   "params": 412970,
+   "val_acc": 0.41,
+   "test_acc": 0.32,
+   "seconds": 9.86,
+   "sec_per_epoch": 9.86,
+   "epochs": 1,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "smoke": true
+  },
+  {
+   "model": "convnext",
+   "seed": 1,
+   "params": 412970,
+   "val_acc": 0.39,
+   "test_acc": 0.34,
+   "seconds": 10.48,
+   "sec_per_epoch": 10.48,
+   "epochs": 1,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "smoke": true
+  },
+  {
+   "model": "vit",
+   "seed": 0,
+   "params": 895370,
+   "val_acc": 0.32,
+   "test_acc": 0.3,
+   "seconds": 2.61,
+   "sec_per_epoch": 2.61,
+   "epochs": 1,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "smoke": true
+  },
+  {
+   "model": "vit",
+   "seed": 1,
+   "params": 895370,
+   "val_acc": 0.29,
+   "test_acc": 0.26,
+   "seconds": 2.6,
+   "sec_per_epoch": 2.6,
+   "epochs": 1,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "smoke": true
+  }
+ ]
+}

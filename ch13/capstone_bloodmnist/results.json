@@ -1,0 +1,295 @@
+{
+ "dataset": {
+  "name": "BloodMNIST",
+  "licence": "CC BY 4.0",
+  "source": "https://zenodo.org/records/10519652",
+  "package": "medmnist 3.0.2",
+  "size": "28x28 RGB",
+  "classes": [
+   "basophil",
+   "eosinophil",
+   "erythroblast",
+   "immature granulocytes",
+   "lymphocyte",
+   "monocyte",
+   "neutrophil",
+   "platelet"
+  ],
+  "sizes": {
+   "train": 11959,
+   "val": 1712,
+   "test": 3421
+  },
+  "counts": {
+   "train": [
+    852,
+    2181,
+    1085,
+    2026,
+    849,
+    993,
+    2330,
+    1643
+   ],
+   "val": [
+    122,
+    312,
+    155,
+    290,
+    122,
+    143,
+    333,
+    235
+   ],
+   "test": [
+    244,
+    624,
+    311,
+    579,
+    243,
+    284,
+    666,
+    470
+   ]
+  },
+  "majority_class": "neutrophil",
+  "majority_test_pct": 19.467991590499878,
+  "duplicates_across_parts": {
+   "train/val": 3,
+   "train/test": 5,
+   "val/test": 1
+  },
+  "train_mean": [
+   0.7943482995033264,
+   0.6596588492393494,
+   0.6961907744407654
+  ],
+  "train_std": [
+   0.21563033759593964,
+   0.24160340428352356,
+   0.11788897961378098
+  ]
+ },
+ "setup": {
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "python": "3.12.10",
+  "optimizer": "adamw",
+  "lr": 0.001,
+  "batch": 128,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "epochs": {
+   "logistic": 8,
+   "mlp": 8,
+   "cnn": 4
+  },
+  "cnn_widths": [
+   16,
+   32,
+   64
+  ]
+ },
+ "cost": {
+  "min_3_seeds": 7.016000000000001,
+  "min_5_seeds": 11.693333333333335,
+  "seconds_per_run": {
+   "logistic": 4.17,
+   "mlp": 26.430000000000003,
+   "cnn": 109.72000000000001
+  }
+ },
+ "ladder": {
+  "runs": {
+   "logistic": [
+    {
+     "seed": 0,
+     "val_acc": 78.79672897196261,
+     "test_acc": 76.0304004676995,
+     "seconds": 4.17,
+     "spe": 0.52125,
+     "diverged": false
+    },
+    {
+     "seed": 1,
+     "val_acc": 78.32943925233646,
+     "test_acc": 76.20578778135048,
+     "seconds": 4.95,
+     "spe": 0.61875,
+     "diverged": false
+    },
+    {
+     "seed": 2,
+     "val_acc": 78.56308411214953,
+     "test_acc": 76.08886290558317,
+     "seconds": 3.39,
+     "spe": 0.42375,
+     "diverged": false
+    }
+   ],
+   "mlp": [
+    {
+     "seed": 0,
+     "val_acc": 86.97429906542055,
+     "test_acc": 85.41362174802688,
+     "seconds": 29.76,
+     "spe": 3.72,
+     "diverged": false
+    },
+    {
+     "seed": 1,
+     "val_acc": 86.03971962616822,
+     "test_acc": 85.73516515638701,
+     "seconds": 25.71,
+     "spe": 3.21375,
+     "diverged": false
+    },
+    {
+     "seed": 2,
+     "val_acc": 86.62383177570094,
+     "test_acc": 85.93978368897983,
+     "seconds": 23.82,
+     "spe": 2.9775,
+     "diverged": false
+    }
+   ],
+   "cnn": [
+    {
+     "seed": 0,
+     "val_acc": 94.5677570093458,
+     "test_acc": 93.5399006138556,
+     "seconds": 163.83,
+     "spe": 40.9575,
+     "diverged": false
+    },
+    {
+     "seed": 1,
+     "val_acc": 93.3411214953271,
+     "test_acc": 92.72142648348436,
+     "seconds": 82.48,
+     "spe": 20.62,
+     "diverged": false
+    },
+    {
+     "seed": 2,
+     "val_acc": 92.9322429906542,
+     "test_acc": 93.36451330020462,
+     "seconds": 82.85,
+     "spe": 20.7125,
+     "diverged": false
+    }
+   ]
+  },
+  "summary": {
+   "logistic": {
+    "n": 3,
+    "mean": 76.10835038487771,
+    "half": 0.22185847981119008,
+    "lo": 75.88649190506652,
+    "hi": 76.3302088646889,
+    "val_mean": 78.56308411214953,
+    "spe": 0.52125,
+    "epochs": 8,
+    "params": 18824
+   },
+   "mlp": {
+    "n": 3,
+    "mean": 85.6961901977979,
+    "half": 0.6589394268400547,
+    "lo": 85.03725077095785,
+    "hi": 86.35512962463795,
+    "val_mean": 86.54595015576324,
+    "spe": 3.3037500000000004,
+    "epochs": 8,
+    "params": 1338120
+   },
+   "cnn": {
+    "n": 3,
+    "mean": 93.20861346584819,
+    "half": 1.0705841639999987,
+    "lo": 92.13802930184819,
+    "hi": 94.27919762984818,
+    "val_mean": 93.61370716510903,
+    "spe": 27.430000000000003,
+    "epochs": 4,
+    "params": 72824
+   }
+  },
+  "diffs": {
+   "mlp - logistic": {
+    "n": 3,
+    "mean": 9.587839812920194,
+    "half": 0.5944222344274966,
+    "lo": 8.993417578492698,
+    "hi": 10.18226204734769,
+    "verdict": "REAL gain"
+   },
+   "cnn - mlp": {
+    "n": 3,
+    "mean": 7.512423268050284,
+    "half": 1.428608162056616,
+    "lo": 6.0838151059936685,
+    "hi": 8.9410314301069,
+    "verdict": "REAL gain"
+   }
+  }
+ },
+ "ablation": {
+  "change": "augmentation: random flip + rotation by k*90 degrees",
+  "rung": "cnn",
+  "n": 3,
+  "plain": {
+   "n": 3,
+   "mean": 93.20861346584819,
+   "half": 1.0705841639999987,
+   "lo": 92.13802930184819,
+   "hi": 94.27919762984818
+  },
+  "augment": {
+   "n": 3,
+   "mean": 92.79937640066258,
+   "half": 0.39996106242785573,
+   "lo": 92.39941533823473,
+   "hi": 93.19933746309043
+  },
+  "diff": {
+   "n": 3,
+   "mean": -0.4092370651856167,
+   "half": 1.0548698319426097,
+   "lo": -1.4641068971282265,
+   "hi": 0.645632766756993,
+   "verdict": "not distinguishable from 0"
+  },
+  "runs": [
+   {
+    "seed": 0,
+    "val_acc": 94.45093457943925,
+    "test_acc": 92.69219526454253,
+    "seconds": 78.91,
+    "spe": 19.7275,
+    "diverged": false
+   },
+   {
+    "seed": 1,
+    "val_acc": 93.10747663551402,
+    "test_acc": 92.72142648348436,
+    "seconds": 84.24,
+    "spe": 21.06,
+    "diverged": false
+   },
+   {
+    "seed": 2,
+    "val_acc": 93.39953271028037,
+    "test_acc": 92.98450745396083,
+    "seconds": 83.71,
+    "spe": 20.9275,
+    "diverged": false
+   }
+  ],
+  "spe_plain": 27.430000000000003,
+  "spe_aug": 20.571666666666665
+ }
+}
